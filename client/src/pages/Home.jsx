@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar'
 import ProductCard from '../components/ProductCard'
 import { useAuth } from '../hooks/useAuth'
 import { getProducts } from '../api/products'
+import { toArray } from '../lib/toArray'
 import './Home.css'
 
 function Home() {
@@ -11,7 +12,7 @@ function Home() {
 
   useEffect(() => {
     getProducts()
-      .then(setProducts)
+      .then((data) => setProducts(toArray(data)))
       .catch(() => setProducts([]))
   }, [])
 

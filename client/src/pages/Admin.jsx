@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { getProducts, deleteProduct } from '../api/products'
 import { getUsers, deleteUser } from '../api/users'
 import { getAllOrders, updateOrderStatus } from '../api/orders'
+import { toArray } from '../lib/toArray'
 import './Admin.css'
 
 const PRODUCTS_PER_PAGE = 2
@@ -37,9 +38,9 @@ function Admin() {
   }, [isAdmin])
 
   const loadData = () => {
-    getProducts().then(setProducts).catch(() => {})
-    getUsers().then(setUsers).catch(() => {})
-    getAllOrders().then(setOrders).catch(() => {})
+    getProducts().then((d) => setProducts(toArray(d))).catch(() => {})
+    getUsers().then((d) => setUsers(toArray(d))).catch(() => {})
+    getAllOrders().then((d) => setOrders(toArray(d))).catch(() => {})
   }
 
   const handleStatusChange = async (id, status) => {

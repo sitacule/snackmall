@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { useAuth } from '../hooks/useAuth'
 import { getMyOrders, cancelOrder } from '../api/orders'
+import { toArray } from '../lib/toArray'
 import './Orders.css'
 
 const STATUS_LABEL = {
@@ -30,7 +31,7 @@ function Orders() {
       return
     }
     getMyOrders()
-      .then(setOrders)
+      .then((data) => setOrders(toArray(data)))
       .catch((err) => setError(err.response?.data?.message || err.message))
   }, [loading])
 

@@ -7,6 +7,7 @@ import {
   apiClearCart,
 } from '../api/cart'
 import { getToken } from '../lib/auth'
+import { toArray } from '../lib/toArray'
 
 const CartContext = createContext(null)
 
@@ -18,7 +19,7 @@ export function CartProvider({ children }) {
     const sync = () => {
       if (getToken()) {
         fetchCart()
-          .then(setItems)
+          .then((data) => setItems(toArray(data)))
           .catch(() => setItems([]))
       } else {
         setItems([]) // 로그아웃: 화면에서만 비움 (서버 장바구니는 보존)
@@ -31,17 +32,17 @@ export function CartProvider({ children }) {
 
   const addItem = async (product, qty = 1) => {
     if (!getToken()) return
-    setItems(await apiAddToCart(product._id, qty))
+    setItems(toArray(await apiAddToCart(product._id, qty)))
   }
 
   const updateQty = async (id, qty) => {
     if (!getToken()) return
-    setItems(await apiUpdateItem(id, Math.max(1, qty)))
+    setItems(toArray(await apiUpdateItem(id, Math.max(1, qty))))
   }
 
   const removeItem = async (id) => {
     if (!getToken()) return
-    setItems(await apiRemoveItem(id))
+    setItems(toArray(await apiRemoveItem(id)))
   }
 
   // 주문 완료 후처럼 서버 장바구니까지 비워야 할 때 사용
